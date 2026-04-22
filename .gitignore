@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Generated and Uploaded files
+data/generated/
+data/uploaded/
+
+# Ignore status jsons inside data
+data/*.json
+
+# OS files
+.DS_Store
+Thumbs.db

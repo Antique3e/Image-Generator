@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@fal-ai/client": "^1.9.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

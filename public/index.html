@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Pro</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'%3E%3Cg transform='scale(32)'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M10.318 0c.277 0 .5.225.525.501A5.199 5.199 0 0015.5 5.157c.275.027.501.249.501.526v4.634a.542.542 0 01-.501.526 5.199 5.199 0 00-4.657 4.656.542.542 0 01-.525.501H5.683a.542.542 0 01-.526-.501 5.2 5.2 0 00-4.656-4.656.542.542 0 01-.501-.526V5.683c0-.277.225-.499.501-.526A5.2 5.2 0 005.157.501.543.543 0 015.684 0h4.634zM3.213 7.987v.002c0 2.642 2.173 4.816 4.815 4.818 2.642-.002 4.815-2.176 4.815-4.818v-.002a4.817 4.817 0 00-4.815-4.82c-2.643.001-4.817 2.177-4.815 4.82z' fill='%23ec0648'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toast-container"></div>
+    <!-- Simple fullscreen overlay for preview images -->
+    <div id="fullscreen-overlay">
+        <div id="fullscreen-close">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M6.99486 7.00636C6.60433 7.39689 6.60433 8.03005 6.99486 8.42058L10.58 12.0057L6.99486 15.5909C6.60433 15.9814 6.60433 16.6146 6.99486 17.0051C7.38538 17.3956 8.01855 17.3956 8.40907 17.0051L11.9942 13.4199L15.5794 17.0051C15.9699 17.3956 16.6031 17.3956 16.9936 17.0051C17.3841 16.6146 17.3841 15.9814 16.9936 15.5909L13.4084 12.0057L16.9936 8.42059C17.3841 8.03007 17.3841 7.3969 16.9936 7.00638C16.603 6.61585 15.9699 6.61585 15.5794 7.00638L11.9942 10.5915L8.40907 7.00636C8.01855 6.61584 7.38538 6.61584 6.99486 7.00636Z"
+                    fill="#fafafa" />
+            </svg>
+        </div>
+        <img id="fullscreen-img" src="" alt="Preview">
+    </div>
+
+    <!-- Fullscreen overlay -->
+    <div id="detail-overlay">
+        <!-- Close button moved outside modal to match reference -->
+        <div id="detail-close">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M6.99486 7.00636C6.60433 7.39689 6.60433 8.03005 6.99486 8.42058L10.58 12.0057L6.99486 15.5909C6.60433 15.9814 6.60433 16.6146 6.99486 17.0051C7.38538 17.3956 8.01855 17.3956 8.40907 17.0051L11.9942 13.4199L15.5794 17.0051C15.9699 17.3956 16.6031 17.3956 16.9936 17.0051C17.3841 16.6146 17.3841 15.9814 16.9936 15.5909L13.4084 12.0057L16.9936 8.42059C17.3841 8.03007 17.3841 7.3969 16.9936 7.00638C16.603 6.61585 15.9699 6.61585 15.5794 7.00638L11.9942 10.5915L8.40907 7.00636C8.01855 6.61584 7.38538 6.61584 6.99486 7.00636Z"
+                    fill="#fafafa" />
+            </svg>
+        </div>
+        <div id="detail-modal">
+            <div id="detail-image-wrap">
+                <img id="detail-img" src="" alt="Generated Image">
+            </div>
+            <div id="detail-info">
+                <div id="detail-prompt-box">
+                    <div id="detail-refs" style="display:none;"></div>
+                    <div id="detail-prompt-scroll">
+                        <div id="detail-prompt">No prompt available</div>
+                    </div>
+                    <div class="prompt-box-actions">
+                        <button id="detail-use-prompt" class="detail-icon-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                            use prompt
+                        </button>
+                        <button id="detail-copy" class="detail-icon-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M8 8V5.2C8 4.0799 8 3.51984 8.21799 3.09202C8.40973 2.71569 8.71569 2.40973 9.09202 2.21799C9.51984 2 10.0799 2 11.2 2H18.8C19.9201 2 20.4802 2 20.908 2.21799C21.2843 2.40973 21.5903 2.71569 21.782 3.09202C22 3.51984 22 4.0799 22 5.2V12.8C22 13.9201 22 14.4802 21.782 14.908C21.5903 15.2843 21.2843 15.5903 20.908 15.782C20.4802 16 19.9201 16 18.8 16H16M5.2 22H12.8C13.9201 22 14.4802 22 14.908 21.782C15.2843 21.5903 15.5903 21.2843 15.782 20.908C16 20.4802 16 19.9201 16 18.8V11.2C16 10.0799 16 9.51984 15.782 9.09202C15.5903 8.71569 15.2843 8.40973 14.908 8.21799C14.4802 8 13.9201 8 12.8 8H5.2C4.0799 8 3.51984 8 3.09202 8.21799C2.71569 8.40973 2.40973 8.71569 2.21799 9.09202C2 9.51984 2 10.0799 2 11.2V18.8C2 19.9201 2 20.4802 2.21799 20.908C2.40973 21.2843 2.71569 21.5903 3.09202 21.782C3.51984 22 4.0799 22 5.2 22Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            copy
+                        </button>
+                    </div>
+                </div>
+
+                <div id="detail-meta">
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Model</span>
+                        <span id="detail-model" class="detail-meta-value">—</span>
+                    </div>
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Type</span>
+                        <span id="detail-type" class="detail-meta-value">—</span>
+                    </div>
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Resolution</span>
+                        <span id="detail-res" class="detail-meta-value">—</span>
+                    </div>
+                    <div class="detail-meta-row">
+                        <span class="detail-meta-label">Aspect Ratio</span>
+                        <span id="detail-aspect" class="detail-meta-value">—</span>
+                    </div>
+                    <div class="detail-meta-row" id="detail-created-row" style="border-bottom: none;">
+                        <span class="detail-meta-label">Created</span>
+                        <span id="detail-created" class="detail-meta-value">—</span>
+                    </div>
+                </div>
+
+                <div id="detail-actions">
+                    <button id="detail-download" class="detail-action-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3V16M12 16L7 11M12 16L17 11M3 21H21" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Download
+                    </button>
+                    <button id="detail-delete" class="detail-action-btn danger">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9 3H15M3 6H21M19 6L18.2987 16.5193C18.1935 17.9145 18.1409 18.6121 17.8 19.1263C17.4999 19.5789 17.0712 19.9336 16.5667 20.1449C15.9937 20.3846 15.2935 20.3846 13.893 20.3846H10.107C8.70647 20.3846 8.00624 20.3846 7.43325 20.1449C6.92875 19.9336 6.50009 19.5789 6.19998 19.1263C5.85911 18.6121 5.8065 17.9145 5.70129 16.5193L5 6"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header" id="main-header">
+        <div class="header-logo">
+            <svg width="32" height="32" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd"
+                clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                <g transform="scale(32)">
+                    <clipPath id="prefix__a">
+                        <path d="M0 0h16v16H0z" />
+                    </clipPath>
+                    <g clip-path="url(#prefix__a)">
+                        <path
+                            d="M10.318 0c.277 0 .5.225.525.501A5.199 5.199 0 0015.5 5.157c.275.027.501.249.501.526v4.634a.542.542 0 01-.501.526 5.199 5.199 0 00-4.657 4.656.542.542 0 01-.525.501H5.683a.542.542 0 01-.526-.501 5.2 5.2 0 00-4.656-4.656.542.542 0 01-.501-.526V5.683c0-.277.225-.499.501-.526A5.2 5.2 0 005.157.501.543.543 0 015.684 0h4.634zM3.213 7.987v.002c0 2.642 2.173 4.816 4.815 4.818 2.642-.002 4.815-2.176 4.815-4.818v-.002a4.817 4.817 0 00-4.815-4.82c-2.643.001-4.817 2.177-4.815 4.82z"
+                            fill="#ec0648" />
+                    </g>
+                </g>
+            </svg>
+            <span class="site-name">Fal-AI</span>
+        </div>
+
+        <div class="tab-switcher">
+            <button class="tab-btn active" id="tab-image">Image</button>
+            <button class="tab-btn" id="tab-select">Select</button>
+        </div>
+
+        <!-- Selection left: count + actions (appears when selecting) -->
+        <div class="header-left-selection" id="header-left-selection">
+            <span class="selection-count" id="selection-count-text">0 Selected</span>
+            <button class="header-action-btn" id="btn-clear">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M6.99486 7.00636C6.60433 7.39689 6.60433 8.03005 6.99486 8.42058L10.58 12.0057L6.99486 15.5909C6.60433 15.9814 6.60433 16.6146 6.99486 17.0051C7.38538 17.3956 8.01855 17.3956 8.40907 17.0051L11.9942 13.4199L15.5794 17.0051C15.9699 17.3956 16.6031 17.3956 16.9936 17.0051C17.3841 16.6146 17.3841 15.9814 16.9936 15.5909L13.4084 12.0057L16.9936 8.42059C17.3841 8.03007 17.3841 7.3969 16.9936 7.00638C16.603 6.61585 15.9699 6.61585 15.5794 7.00638L11.9942 10.5915L8.40907 7.00636C8.01855 6.61584 7.38538 6.61584 6.99486 7.00636Z"
+                        fill="currentColor" />
+                </svg>
+                Clear
+            </button>
+            <button class="header-action-btn" id="btn-download">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M11 3.01254C10.9983 2.46026 11.4446 2.01114 11.9969 2.00941C12.5492 2.00768 12.9983 2.45399 13 3.00627L11 3.01254Z"
+                        fill="currentColor" />
+                    <path
+                        d="M14.3158 10.2951L13.0269 11.592L13 3.00627L11 3.01254L11.0269 11.5983L9.73003 10.3095C9.33828 9.92018 8.7051 9.92214 8.3158 10.3139C7.9265 10.7056 7.92849 11.3388 8.32024 11.7281L8.32275 11.7306L8.32374 11.7316L12.039 15.4236L15.7206 11.7187L15.7262 11.7131L15.727 11.7123L15.7278 11.7115L15.7337 11.7056L15.7344 11.7049L14.3158 10.2951Z"
+                        fill="currentColor" />
+                    <path
+                        d="M15.7344 11.7049C16.1237 11.3131 16.1217 10.6799 15.73 10.2906C15.3382 9.90134 14.705 9.90335 14.3158 10.2951L15.7344 11.7049Z"
+                        fill="currentColor" />
+                    <path
+                        d="M4 12C4 10.8954 4.89543 10 6 10C6.55228 10 7 9.55228 7 9C7 8.44771 6.55228 8 6 8C3.79086 8 2 9.79086 2 12V18C2 20.2091 3.79086 22 6 22H17C19.7614 22 22 19.7614 22 17V12C22 9.79086 20.2091 8 18 8C17.4477 8 17 8.44771 17 9C17 9.55228 17.4477 10 18 10C19.1046 10 20 10.8954 20 12V17C20 18.6569 18.6569 20 17 20H6C4.89543 20 4 19.1046 4 18V12Z"
+                        fill="currentColor" />
+                </svg>
+                Download
+            </button>
+            <button class="header-action-btn danger" id="btn-delete">
+                <svg width="16" height="16" viewBox="-3 0 32 32" fill="none">
+                    <path
+                        d="M282,211 L262,211 C261.448,211 261,210.553 261,210 C261,209.448 261.448,209 262,209 L282,209 C282.552,209 283,209.448 283,210 C283,210.553 282.552,211 282,211 L282,211 Z M281,231 C281,232.104 280.104,233 279,233 L265,233 C263.896,233 263,232.104 263,231 L263,213 L281,213 L281,231 L281,231 Z M269,206 C269,205.447 269.448,205 270,205 L274,205 C274.552,205 275,205.447 275,206 L275,207 L269,207 L269,206 L269,206 Z M283,207 L277,207 L277,205 C277,203.896 276.104,203 275,203 L269,203 C267.896,203 267,203.896 267,205 L267,207 L261,207 C259.896,207 259,207.896 259,209 L259,211 C259,212.104 259.896,213 261,213 L261,231 C261,233.209 262.791,235 265,235 L279,235 C281.209,235 283,233.209 283,231 L283,213 C284.104,213 285,212.104 285,211 L285,209 C285,207.896 284.104,207 283,207 L283,207 Z M272,231 C272.552,231 273,230.553 273,230 L273,218 C273,217.448 272.552,217 272,217 C271.448,217 271,217.448 271,218 L271,230 C271,230.553 271.448,231 272,231 L272,231 Z M267,231 C267.552,231 268,230.553 268,230 L268,218 C268,217.448 267.552,217 267,217 C266.448,217 266,217.448 266,218 L266,230 C266,230.553 266.448,231 267,231 L267,231 Z M277,231 C277.552,231 278,230.553 278,230 L278,218 C278,217.448 277.552,217 277,217 C276.448,217 276,217.448 276,218 L276,230 C276,230.553 276.448,231 277,231 L277,231 Z"
+                        transform="translate(-259, -203)" fill="currentColor" />
+                </svg>
+                Delete
+            </button>
+        </div>
+
+        <div class="header-spacer"></div>
+
+        <!-- Right side: LIVE + profile (always visible) -->
+        <div class="header-right-default" id="header-right-default">
+            <!-- Grid Column Selector -->
+            <div class="combo-container" id="grid-selector-container">
+                <button class="combo-btn" id="grid-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span id="grid-display-name">Grid 6</span>
+                </button>
+                <div class="grid-popup" id="grid-popup">
+                    <div class="combo-label">Display</div>
+                    <div class="combo-option" data-value="2">
+                        <span>Grid 2</span>
+                        <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="combo-option" data-value="3">
+                        <span>Grid 3</span>
+                        <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="combo-option" data-value="4">
+                        <span>Grid 4</span>
+                        <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="combo-option" data-value="5">
+                        <span>Grid 5</span>
+                        <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="combo-option selected" data-value="6">
+                        <span>Grid 6</span>
+                        <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="live-tag">
+                <span class="live-dot">
+                    <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                        <path
+                            d="M24 33C28.9706 33 33 28.9706 33 24C33 19.0294 28.9706 15 24 15C19.0294 15 15 19.0294 15 24C15 28.9706 19.0294 33 24 33Z"
+                            fill="#ec0648" stroke="#ec0648" stroke-width="4" />
+                    </svg>
+                </span>
+                LIVE
+            </div>
+            <div class="profile-wrapper">
+                <div class="profile-circle" id="profile-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z"
+                            fill="#444" />
+                        <path d="M20 20C20 17.2386 16.4183 15 12 15C7.58172 15 4 17.2386 4 20" stroke="#444"
+                            stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div id="profile-popup">
+                    <div class="api-key-header">
+                        <div class="provider-switch" id="provider-switch">
+                            <button class="provider-btn active" data-provider="fal">Fal-AI</button>
+                        </div>
+                    </div>
+                    <div id="api-key-list"></div>
+                    <div class="api-key-divider" id="api-key-divider" style="display:none"></div>
+                    <button class="add-api-key-btn" id="add-api-key-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Add Api Key
+                    </button>
+                    <div class="api-key-input-area" id="api-key-input-area">
+                        <input type="text" class="api-key-input" id="api-key-input"
+                            placeholder="Paste your Fal-AI API key">
+                        <div class="api-key-input-actions">
+                            <button class="api-input-btn" id="api-input-clear">Clear</button>
+                            <button class="api-input-btn save" id="api-input-save">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Grid -->
+    <div class="image-grid-wrapper">
+        <div class="masonry-grid" id="masonry-grid"></div>
+    </div>
+
+    <!-- Main UI (Fixed Bottom) -->
+    <div class="prompt-fixed-wrap">
+        <div class="ui-container">
+            <div id="preview-area"></div>
+            <div class="bottom-layout">
+                <div class="left-controls-stack">
+                    <div class="input-row">
+                        <button class="plus-btn" id="initial-plus"
+                            onclick="document.getElementById('file-input').click()">
+                            <div class="tooltip">Upload up to 14 multiple images</div>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                                <path d="M12 5V19M5 12H19" stroke="#fafafa" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <textarea id="prompt-input" class="text-input"
+                            placeholder="Describe the scene you imagine"></textarea>
+                    </div>
+
+                    <div class="toolbar" id="toolbar">
+                        <!-- Model Pill -->
+                        <div class="control-pill model-pill" id="model-pill">
+                            <span class="g-icon">G</span>
+                            <span id="model-display-name">Nano Banana Pro</span>
+                            <svg class="model-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M10 7L15 12L10 17" stroke="#fafafa" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div id="model-popup">
+                                <div class="model-option selected" data-value="nano-banana-pro/edit"
+                                    data-display="Nano Banana Pro">
+                                    <div class="model-option-icon">G</div>
+                                    <div class="model-option-info">
+                                        <div class="model-option-top">nano-banana-pro/edit <span
+                                                class="tag tag-blue">image-to-image</span></div>
+                                        <div class="model-option-desc">Generate image with Nano Banana Pro</div>
+                                    </div>
+                                    <svg class="model-check" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path d="M4 12.6111L8.92308 17.5L20 6.5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="model-option" data-value="nano-banana-pro" data-display="Nano Banana Pro">
+                                    <div class="model-option-icon">G</div>
+                                    <div class="model-option-info">
+                                        <div class="model-option-top">nano-banana-pro <span
+                                                class="tag tag-purple">text-to-image</span></div>
+                                        <div class="model-option-desc">Generate image with Nano Banana Pro</div>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-value="nano-banana-2/edit" data-display="Nano Banana 2">
+                                    <div class="model-option-icon">G</div>
+                                    <div class="model-option-info">
+                                        <div class="model-option-top">nano-banana-2/edit <span
+                                                class="tag tag-blue">image-to-image</span></div>
+                                        <div class="model-option-desc">Generate image with Nano Banana 2</div>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-value="nano-banana-2" data-display="Nano Banana 2">
+                                    <div class="model-option-icon">G</div>
+                                    <div class="model-option-info">
+                                        <div class="model-option-top">nano-banana-2 <span
+                                                class="tag tag-purple">text-to-image</span></div>
+                                        <div class="model-option-desc">Generate image with Nano Banana 2</div>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-value="gemini-3-pro-image-preview/edit"
+                                    data-display="Gemini 3 Pro">
+                                    <div class="model-option-icon">G</div>
+                                    <div class="model-option-info">
+                                        <div class="model-option-top">gemini-3-pro-image-preview/edit <span
+                                                class="tag tag-blue">image-to-image</span></div>
+                                        <div class="model-option-desc">Generate image with Gemini 3 Pro Image Preview
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-value="gemini-3-pro-image-preview"
+                                    data-display="Gemini 3 Pro">
+                                    <div class="model-option-icon">G</div>
+                                    <div class="model-option-info">
+                                        <div class="model-option-top">gemini-3-pro-image-preview <span
+                                                class="tag tag-purple">text-to-image</span></div>
+                                        <div class="model-option-desc">Generate image with Gemini 3 Pro Image Preview
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aspect Ratio Pill -->
+                        <div class="control-pill" id="aspect-pill">
+                            <span id="aspect-icon" style="display:flex;align-items:center;">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                    <path
+                                        d="M10.7412 1.0127C12.002 1.14057 12.9863 2.20547 12.9863 3.5V12.5C12.9863 13.8806 11.8669 14.9998 10.4863 15H6.5C5.11938 14.9999 4 13.8806 4 12.5V3.5C4 2.11936 5.11938 1.00011 6.5 1H10.4863L10.7412 1.0127ZM6.5 2C5.67167 2.00011 5 2.67164 5 3.5V12.5C5 13.3284 5.67167 13.9999 6.5 14H10.4863C11.3146 13.9998 11.9863 13.3283 11.9863 12.5V3.5C11.9863 2.72348 11.3959 2.0848 10.6396 2.00781L10.4863 2H6.5Z" />
+                                </svg>
+                            </span>
+                            <span id="aspect-display-name">9:16</span>
+                        </div>
+
+                        <!-- Resolution Pill -->
+                        <div class="control-pill" id="res-pill">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="#fafafa">
+                                <path
+                                    d="M9.7832 0.499878C10.3232 0.499878 10.6767 0.496482 11.0146 0.578979C11.1617 0.61491 11.3057 0.662985 11.4443 0.722534C11.7645 0.860077 12.0366 1.07387 12.4492 1.39148C13.1566 1.93605 13.7165 2.36662 14.127 2.75183C14.5421 3.14152 14.8482 3.52421 15.0088 3.99109C15.1407 4.37448 15.1904 4.77934 15.1543 5.18152C15.11 5.67308 14.9012 6.11252 14.5889 6.57898C14.2806 7.0392 13.8372 7.57315 13.2793 8.24695L10.6172 11.4628C10.115 12.0692 9.7038 12.5675 9.32715 12.9071C8.93826 13.2577 8.52095 13.4998 7.99902 13.4999C7.47706 13.4998 7.05981 13.2577 6.6709 12.9071C6.29425 12.5675 5.88301 12.0692 5.38086 11.4628L2.71875 8.24695C2.16068 7.573 1.71649 7.03928 1.4082 6.57898C1.09583 6.11253 0.88806 5.67308 0.84375 5.18152C0.807575 4.77927 0.857447 4.37442 0.989258 3.99109C1.14984 3.52425 1.45592 3.14152 1.87109 2.75183C2.28153 2.36662 2.84142 1.93606 3.54883 1.39148C3.96144 1.07384 4.23354 0.860066 4.55371 0.722534C4.69233 0.663015 4.83627 0.614905 4.9834 0.578979C5.32129 0.496532 5.67406 0.499877 6.21387 0.499878H9.7832ZM6.21387 1.49988C5.62618 1.49988 5.41459 1.50338 5.2207 1.55066C5.12692 1.57356 5.03539 1.60407 4.94824 1.64148C4.77007 1.71805 4.60994 1.83744 4.15918 2.18445C3.43571 2.74139 2.92207 3.13743 2.55566 3.48132C2.19409 3.82071 2.01931 4.06993 1.93457 4.31628C1.84817 4.56755 1.81638 4.83083 1.83984 5.09167C1.86269 5.34527 1.97017 5.62051 2.23926 6.02234C2.51258 6.43044 2.91688 6.91921 3.48828 7.60925L6.15039 10.8251C6.67274 11.4559 7.03123 11.8858 7.34082 12.1649C7.63783 12.4326 7.8253 12.4998 7.99902 12.4999C8.17274 12.4998 8.36021 12.4326 8.65723 12.1649C8.96678 11.8858 9.32443 11.4558 9.84668 10.8251L12.5098 7.60925C13.0811 6.91925 13.4855 6.43042 13.7588 6.02234C14.0278 5.62058 14.1353 5.34525 14.1582 5.09167C14.1816 4.83081 14.1498 4.56744 14.0635 4.31628C13.9788 4.06995 13.8039 3.82068 13.4424 3.48132C13.076 3.13744 12.5623 2.74138 11.8389 2.18445C11.3881 1.83744 11.228 1.71805 11.0498 1.64148C10.9627 1.60406 10.8712 1.57359 10.7773 1.55066C10.5834 1.50333 10.3713 1.49988 9.7832 1.49988H6.21387ZM9.33203 4.16687C9.6081 4.16695 9.83203 4.39078 9.83203 4.66687C9.83188 4.94283 9.60801 5.16679 9.33203 5.16687H6.66504C6.38915 5.16669 6.16519 4.94277 6.16504 4.66687C6.16504 4.39084 6.38905 4.16705 6.66504 4.16687H9.33203Z" />
+                            </svg>
+                            <span id="res-display-name">2K</span>
+                        </div>
+
+                        <!-- Stepper -->
+                        <div class="control-pill stepper-pill" style="gap:15px; cursor:default;">
+                            <div class="tooltip batch-tooltip">Batch Size</div>
+                            <span class="stepper-btn" id="minus-count">
+                                <svg width="20" height="20" viewBox="0 0 20 20">
+                                    <path fill="currentColor" d="M4.16602 9.16602H15.8327V10.8327H4.16602V9.16602Z" />
+                                </svg>
+                            </span>
+                            <span class="image-count-display"><b id="image-count">1</b>/4</span>
+                            <span class="stepper-btn" id="plus-count">
+                                <svg width="20" height="20" viewBox="0 0 20 20">
+                                    <path fill="currentColor"
+                                        d="M9.16602 9.16602V4.16602H10.8327V9.16602H15.8327V10.8327H10.8327V15.8327H9.16602V10.8327H4.16602V9.16602H9.16602Z" />
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="combo-popup" id="combo-popup"></div>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="gen-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M11.8525 4.21651L11.7221 3.2387C11.6906 3.00226 11.4889 2.82568 11.2504 2.82568C11.0118 2.82568 10.8102 3.00226 10.7786 3.23869L10.6483 4.21651C10.2658 7.0847 8.00939 9.34115 5.14119 9.72358L4.16338 9.85396C3.92694 9.88549 3.75037 10.0872 3.75037 10.3257C3.75037 10.5642 3.92694 10.7659 4.16338 10.7974L5.14119 10.9278C8.00938 11.3102 10.2658 13.5667 10.6483 16.4349L10.7786 17.4127C10.8102 17.6491 11.0118 17.8257 11.2504 17.8257C11.4889 17.8257 11.6906 17.6491 11.7221 17.4127L11.8525 16.4349C12.2349 13.5667 14.4913 11.3102 17.3595 10.9278L18.3374 10.7974C18.5738 10.7659 18.7504 10.5642 18.7504 10.3257C18.7504 10.0872 18.5738 9.88549 18.3374 9.85396L17.3595 9.72358C14.4913 9.34115 12.2349 7.0847 11.8525 4.21651Z" />
+                        <path
+                            d="M4.6519 14.7568L4.82063 14.2084C4.84491 14.1295 4.91781 14.0757 5.00037 14.0757C5.08292 14.0757 5.15582 14.1295 5.1801 14.2084L5.34883 14.7568C5.56525 15.4602 6.11587 16.0108 6.81925 16.2272L7.36762 16.3959C7.44652 16.4202 7.50037 16.4931 7.50037 16.5757C7.50037 16.6582 7.44652 16.7311 7.36762 16.7554L6.81926 16.9241C6.11587 17.1406 5.56525 17.6912 5.34883 18.3946L5.1801 18.9429C5.15582 19.0218 5.08292 19.0757 5.00037 19.0757C4.91781 19.0757 4.84491 19.0218 4.82063 18.9429L4.65191 18.3946C4.43548 17.6912 3.88486 17.1406 3.18147 16.9241L2.63311 16.7554C2.55421 16.7311 2.50037 16.6582 2.50037 16.5757C2.50037 16.4931 2.55421 16.4202 2.63311 16.3959L3.18148 16.2272C3.88486 16.0108 4.43548 15.4602 4.6519 14.7568Z" />
+                    </svg>
+                    &nbsp;Generate
+                </button>
+            </div>
+        </div><!-- end prompt-fixed-wrap -->
+
+        <input type="file" id="file-input" multiple accept="image/*">
+
+        <script src="js/app.js"></script>
+</body>
+
+</html>
